@@ -5,6 +5,7 @@ import { useAuth } from './lib/auth'
 import { InstitutionProvider } from './lib/institution'
 import { AppShell } from './components/Shell'
 import { LoginPage } from './pages/Login'
+import LandingPage from './pages/Landing'
 import { NotFoundPage } from './pages/NotFound'
 
 // Code-split all page components
@@ -63,7 +64,7 @@ function PageWrapper({ children }: { children: ReactNode }) {
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/app/painel" replace />} />
+      <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route
         path="/app"

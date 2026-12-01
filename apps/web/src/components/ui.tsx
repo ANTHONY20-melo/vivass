@@ -1,6 +1,6 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, type ReactNode, type ButtonHTMLAttributes, type AnchorHTMLAttributes } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { Loader2, X } from 'lucide-react'
+import { Loader2, X, ChevronRight } from 'lucide-react'
 
 export function PageHeader({
   title,
@@ -162,5 +162,192 @@ export function Modal({
         {children}
       </div>
     </div>
+  )
+}
+
+// Button Component
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost'
+  size?: 'sm' | 'md' | 'lg'
+  loading?: boolean
+  leftIcon?: ReactNode
+  rightIcon?: ReactNode
+}
+
+export function Button({
+  children,
+  variant = 'primary',
+  size = 'md',
+  loading = false,
+  leftIcon,
+  rightIcon,
+  className = '',
+  disabled,
+  ...props
+}: ButtonProps) {
+  const baseStyles = 'inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed'
+
+  const variants = {
+    primary: 'bg-gradient-to-r from-red-600 to-purple-600 text-white shadow-lg shadow-red-500/25 hover:shadow-xl hover:shadow-red-500/35 focus:ring-red-500/30',
+    secondary: 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 focus:ring-slate-500/30',
+    outline: 'bg-transparent border-2 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 focus:ring-slate-500/30',
+    ghost: 'bg-transparent text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:ring-slate-500/30',
+  }
+
+  const sizes = {
+    sm: 'px-3 py-1.5 text-sm gap-1.5',
+    md: 'px-5 py-2.5 text-base gap-2',
+    lg: 'px-8 py-3.5 text-lg gap-2.5',
+  }
+
+  return (
+    <button
+      className={`${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`}
+      disabled={disabled || loading}
+      {...props}
+    >
+      {loading ? (
+        <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24">
+          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+        </svg>
+      ) : leftIcon ? (
+        <span className="flex-shrink-0">{leftIcon}</span>
+      ) : null}
+      <span>{children}</span>
+      {rightIcon && !loading ? <span className="flex-shrink-0">{rightIcon}</span> : null}
+    </button>
+  )
+}
+
+// Link Button for anchor tags
+interface LinkButtonProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost'
+  size?: 'sm' | 'md' | 'lg'
+  leftIcon?: ReactNode
+  rightIcon?: ReactNode
+}
+
+export function LinkButton({
+  children,
+  variant = 'primary',
+  size = 'md',
+  leftIcon,
+  rightIcon,
+  className = '',
+  ...props
+}: LinkButtonProps) {
+  const baseStyles = 'inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-offset-2'
+
+  const variants = {
+    primary: 'bg-gradient-to-r from-red-600 to-purple-600 text-white shadow-lg shadow-red-500/25 hover:shadow-xl hover:shadow-red-500/35 focus:ring-red-500/30',
+    secondary: 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 focus:ring-slate-500/30',
+    outline: 'bg-transparent border-2 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 focus:ring-slate-500/30',
+    ghost: 'bg-transparent text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:ring-slate-500/30',
+  }
+
+  const sizes = {
+    sm: 'px-3 py-1.5 text-sm gap-1.5',
+    md: 'px-5 py-2.5 text-base gap-2',
+    lg: 'px-8 py-3.5 text-lg gap-2.5',
+  }
+
+  return (
+    <a
+      className={`${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`}
+      {...props}
+    >
+      {leftIcon ? <span className="flex-shrink-0">{leftIcon}</span> : null}
+      <span>{children}</span>
+      {rightIcon ? <span className="flex-shrink-0">{rightIcon}</span> : null}
+    </a>
+  )
+}
+
+// Card Component
+interface CardProps {
+  children: ReactNode
+  className?: string
+  hover?: boolean
+  padding?: 'none' | 'sm' | 'md' | 'lg'
+  style?: React.CSSProperties
+  onMouseEnter?: () => void
+  onMouseLeave?: () => void
+  onClick?: () => void
+}
+
+export function Card({ children, className = '', hover = false, padding = 'md', style, onMouseEnter, onMouseLeave, onClick }: CardProps) {
+  const paddings = {
+    none: '',
+    sm: 'p-4',
+    md: 'p-6',
+    lg: 'p-8',
+  }
+
+  return (
+    <div
+      className={`
+        bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700
+        shadow-sm dark:shadow-none
+        ${paddings[padding]}
+        ${hover ? 'hover:shadow-xl hover:border-slate-300 dark:hover:border-slate-600 transition-all duration-300' : ''}
+        ${className}
+      `}
+      style={style}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      onClick={onClick}
+    >
+      {children}
+    </div>
+  )
+}
+
+// Container Component
+interface ContainerProps {
+  children: ReactNode
+  className?: string
+  size?: 'sm' | 'md' | 'lg' | 'xl' | 'full'
+}
+
+export function Container({ children, className = '', size = 'lg' }: ContainerProps) {
+  const sizes = {
+    sm: 'max-w-3xl',
+    md: 'max-w-5xl',
+    lg: 'max-w-7xl',
+    xl: 'max-w-[90rem]',
+    full: 'max-w-full',
+  }
+
+  return (
+    <div className={`mx-auto px-4 sm:px-6 lg:px-8 ${sizes[size]} ${className}`}>
+      {children}
+    </div>
+  )
+}
+
+// Section Component
+interface SectionProps {
+  children: ReactNode
+  className?: string
+  id?: string
+  background?: 'default' | 'muted' | 'dark' | 'gradient'
+}
+
+export function Section({ children, className = '', id, background = 'default' }: SectionProps) {
+  const backgrounds = {
+    default: '',
+    muted: 'bg-slate-50 dark:bg-slate-900',
+    dark: 'bg-slate-900 dark:bg-slate-950',
+    gradient: 'bg-gradient-to-br from-red-50/50 via-transparent to-purple-50/50 dark:from-red-900/10 dark:via-transparent dark:to-purple-900/10',
+  }
+
+  return (
+    <section
+      id={id}
+      className={`${backgrounds[background]} py-16 md:py-24 ${className}`}
+    >
+      {children}
+    </section>
   )
 }

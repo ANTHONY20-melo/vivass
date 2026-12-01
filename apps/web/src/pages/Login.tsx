@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
-import { Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { ArrowRight, Eye, EyeOff, Loader2, ShieldCheck } from 'lucide-react'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { ArrowLeft, ArrowRight, Eye, EyeOff, Loader2, ShieldCheck } from 'lucide-react'
 import { AXIS_COLORS, AXIS_LABELS, VIVASS_AXES } from '@vivass/shared'
 import { ApiError } from '../lib/api'
 import { useAuth } from '../lib/auth'
@@ -37,10 +37,9 @@ export function LoginPage() {
     setError(null)
     setPending(true)
     try {
-      await login(email.trim(), password)
-      const { user } = useAuth()
-      const hasDashboard = user?.memberships.some(m => m.permissions.includes('dashboard:read'))
-      const hasPortal = user?.memberships.some(m => m.permissions.includes('portal:access'))
+      const loggedInUser = await login(email.trim(), password)
+      const hasDashboard = loggedInUser.memberships.some(m => m.permissions.includes('dashboard:read'))
+      const hasPortal = loggedInUser.memberships.some(m => m.permissions.includes('portal:access'))
       const target = hasDashboard ? '/app/painel' : hasPortal ? '/app/portal' : '/app/painel'
       navigate(target, { replace: true })
     } catch (caught) {
@@ -55,22 +54,22 @@ export function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[1.05fr_1fr]">
+    <div className="min-h-screen bg-forest-950 lg:grid lg:grid-cols-[1.05fr_1fr]">
       <section className="relative overflow-hidden bg-forest-950 px-6 py-10 text-white sm:px-10 lg:flex lg:flex-col lg:justify-between lg:px-14 lg:py-12">
         <div
-          className="pointer-events-none absolute inset-0 opacity-70"
+          className="pointer-events-none absolute inset-0 opacity-60"
           style={{
             background:
-              'radial-gradient(60rem 40rem at 80% 0%, rgba(63,174,127,0.28), transparent 60%), radial-gradient(40rem 30rem at 0% 100%, rgba(143,219,180,0.16), transparent 60%)',
+              'radial-gradient(60rem 40rem at 80% 0%, rgba(63,174,127,0.32), transparent 60%), radial-gradient(40rem 30rem at 0% 100%, rgba(143,219,180,0.18), transparent 60%)',
           }}
           aria-hidden="true"
         />
         <div className="relative">
           <Logo variant="light" />
-          <h1 className="mt-10 max-w-xl text-3xl font-extrabold tracking-tight sm:text-4xl lg:mt-16 lg:text-[2.6rem] lg:leading-tight">
+          <h1 className="mt-10 max-w-xl text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:mt-16 lg:text-[2.6rem] lg:leading-tight">
             Biopsicossocial integrado para transformar vidas.
           </h1>
-          <p className="mt-4 max-w-lg text-sm leading-relaxed text-leaf-100/80 sm:text-base">
+          <p className="mt-4 max-w-lg text-sm leading-relaxed text-leaf-100/90 sm:text-base">
             Uma única estrutura para planejar, executar e avaliar ações de vida, valores,
             aprendizado, saúde e sustentabilidade na escola.
           </p>
@@ -79,7 +78,7 @@ export function LoginPage() {
             {VIVASS_AXES.map((axis) => (
               <li
                 key={axis}
-                className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-leaf-100/90"
+                className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/10 px-3 py-2 text-sm text-white"
               >
                 <span
                   className="h-2.5 w-2.5 rounded-full"
@@ -92,31 +91,38 @@ export function LoginPage() {
           </ul>
         </div>
 
-        <div className="relative mt-10 flex items-center gap-3 text-xs text-leaf-100/60">
+        <div className="relative mt-10 flex items-center gap-3 text-xs text-leaf-100/70">
           <ShieldCheck className="h-4 w-4" aria-hidden="true" />
           Dados separados por instituição · acesso por perfil · auditoria de ações
         </div>
       </section>
 
-      <section className="flex items-center justify-center px-5 py-10 sm:px-8">
+      <section className="relative flex items-center justify-center bg-white px-5 py-16 sm:px-8 sm:py-10">
+        <Link
+          to="/"
+          className="absolute right-5 top-5 inline-flex items-center gap-2 rounded-xl border border-sand-200 bg-white px-3.5 py-2 text-sm font-semibold text-forest-800 shadow-sm transition hover:border-forest-300 hover:bg-sand-50 sm:right-8 sm:top-7"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          Voltar ao site
+        </Link>
         <div className="w-full max-w-md">
           <div className="mb-6 flex items-center gap-3 lg:hidden">
             <LogoMark className="h-10 w-10" />
             <div>
-              <p className="text-lg font-extrabold tracking-[0.22em] text-forest-900">VIVASS</p>
-              <p className="text-[11px] text-ink-600">Biopsicossocial integrado</p>
+              <p className="text-lg font-extrabold tracking-[0.22em] text-emerald-900">VIVASS</p>
+              <p className="text-[11px] text-slate-600">Biopsicossocial integrado</p>
             </div>
           </div>
 
-          <div className="card p-6 sm:p-8">
-            <h2 className="text-xl font-bold text-forest-950">Acessar a plataforma</h2>
-            <p className="mt-1 text-sm text-ink-600">
+          <div className="card border-forest-900/10 p-6 shadow-xl shadow-forest-950/10 sm:p-8 dark:border-forest-900/10 dark:!bg-white">
+            <h2 className="text-xl font-bold text-slate-950 dark:text-slate-950">Acessar a plataforma</h2>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-500">
               Use o e-mail institucional cadastrado pela sua escola.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
               <div>
-                <label htmlFor="email" className="label">
+                <label htmlFor="email" className="label dark:!text-slate-700">
                   E-mail
                 </label>
                 <input
@@ -127,13 +133,13 @@ export function LoginPage() {
                   required
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
-                  className="input"
+                  className="input !bg-white dark:!bg-white !text-slate-900 dark:!text-slate-900"
                   placeholder="nome@escola.edu.br"
                 />
               </div>
 
               <div>
-                <label htmlFor="password" className="label">
+                <label htmlFor="password" className="label dark:!text-slate-700">
                   Senha
                 </label>
                 <div className="relative">
@@ -146,7 +152,7 @@ export function LoginPage() {
                     minLength={8}
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
-                    className="input pr-11"
+                    className="input pr-11 !bg-white dark:!bg-white !text-slate-900 dark:!text-slate-900"
                     placeholder="Sua senha"
                   />
                   <button
@@ -184,17 +190,17 @@ export function LoginPage() {
             </form>
 
             {import.meta.env.DEV ? (
-              <details className="mt-6 rounded-xl border border-sand-200 bg-sand-50 p-3 text-sm">
-                <summary className="cursor-pointer font-semibold text-ink-700">
+              <details className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm">
+                <summary className="cursor-pointer font-semibold text-slate-900">
                   Contas de demonstração
                 </summary>
-                <p className="mt-2 text-xs text-ink-600">
+                <p className="mt-2 text-xs text-slate-600">
                   Ambiente local com dados fictícios. Senha única:{' '}
-                  <code className="rounded bg-white px-1.5 py-0.5 font-mono text-[11px] text-forest-800">
+                  <code className="rounded bg-white px-1.5 py-0.5 font-mono text-[11px] text-emerald-800">
                     Vivass@2026
                   </code>
                 </p>
-                <ul className="mt-2 space-y-1 text-xs text-ink-700">
+                <ul className="mt-2 space-y-1 text-xs text-slate-700">
                   {DEMO_ACCOUNTS.map((account) => (
                     <li key={account.email} className="flex justify-between gap-2">
                       <button
@@ -203,11 +209,11 @@ export function LoginPage() {
                           setEmail(account.email)
                           setPassword('Vivass@2026')
                         }}
-                        className="font-mono text-[11px] text-forest-700 underline-offset-2 hover:underline"
+                        className="font-mono text-[11px] text-emerald-700 underline-offset-2 hover:underline"
                       >
                         {account.email}
                       </button>
-                      <span className="text-ink-400">{account.label}</span>
+                      <span className="text-slate-400">{account.label}</span>
                     </li>
                   ))}
                 </ul>
@@ -215,7 +221,7 @@ export function LoginPage() {
             ) : null}
           </div>
 
-          <p className="mt-6 text-center text-xs text-ink-400">
+          <p className="mt-6 text-center text-xs text-slate-400">
             VIVASS · Vida, Valores, Aprendizado, Saúde e Sustentabilidade
           </p>
         </div>

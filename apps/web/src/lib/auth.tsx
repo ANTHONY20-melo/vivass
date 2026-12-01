@@ -13,7 +13,7 @@ import { apiFetch, refreshSession, setAccessToken } from './api'
 interface AuthValue {
   user: SessionUser | null
   loading: boolean
-  login: (email: string, password: string) => Promise<void>
+  login: (email: string, password: string) => Promise<SessionUser>
   logout: () => Promise<void>
 }
 
@@ -48,6 +48,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     )
     setAccessToken(data.accessToken)
     setUser(data.user)
+    return data.user
   }, [])
 
   const logout = useCallback(async () => {
