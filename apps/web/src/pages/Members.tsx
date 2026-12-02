@@ -8,6 +8,7 @@ import { useAuth } from '../lib/auth'
 import { useInstitution } from '../lib/institution'
 import { formatDateTime } from '../lib/format'
 import { Badge, EmptyState, LoadingBlock, Modal, PageHeader } from '../components/ui'
+import { SupportTicketsList } from '../components/SupportTickets'
 
 const initialForm = {
   name: '',
@@ -267,7 +268,8 @@ export function MembersPage() {
             </button>
           </div>
         </form>
-      </Modal>
+</Modal>
+      <SupportTicketsList />
     </div>
   )
 }

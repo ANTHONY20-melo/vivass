@@ -4,6 +4,7 @@ import {
   createInstitutionSchema,
   createMemberSchema,
   institutionKindSchema,
+  updateInstitutionSchema,
 } from '@vivass/shared'
 import { prisma } from '../db.js'
 import { conflict, notFound } from '../lib/errors.js'
@@ -105,6 +106,11 @@ export async function institutionRoutes(app: FastifyInstance): Promise<void> {
       state: institution.state,
       status: institution.status,
       isDemo: institution.isDemo,
+      email: institution.email,
+      phone: institution.phone,
+      address: institution.address,
+      cep: institution.cep,
+      cnpj: institution.cnpj,
       createdAt: institution.createdAt.toISOString(),
       counts: {
         members: memberMap.get(institution.id) ?? 0,
@@ -152,6 +158,11 @@ export async function institutionRoutes(app: FastifyInstance): Promise<void> {
       state: institution.state,
       status: institution.status,
       isDemo: institution.isDemo,
+      email: institution.email,
+      phone: institution.phone,
+      address: institution.address,
+      cep: institution.cep,
+      cnpj: institution.cnpj,
       createdAt: institution.createdAt.toISOString(),
       counts: { members: 0, students: 0, projects: 0 },
     }
@@ -187,6 +198,11 @@ export async function institutionRoutes(app: FastifyInstance): Promise<void> {
         state: institution.state,
         status: institution.status,
         isDemo: institution.isDemo,
+        email: institution.email,
+        phone: institution.phone,
+        address: institution.address,
+        cep: institution.cep,
+        cnpj: institution.cnpj,
         createdAt: institution.createdAt.toISOString(),
         counts: {
           members: institution._count.memberships,
@@ -196,6 +212,66 @@ export async function institutionRoutes(app: FastifyInstance): Promise<void> {
       }
 
       return summary
+    },
+  )
+
+  app.patch(
+    '/institutions/:institutionId',
+    { preHandler: app.authenticate },
+    async (request, reply) => {
+      const auth = requireAuth(request)
+      const { institutionId } = request.params as { institutionId: string }
+      assertInstitutionAccess(auth, institutionId, 'institution:manage')
+
+      const input = parseInput(updateInstitutionSchema, request.body)
+
+      const institution = await prisma.institution.update({
+        where: { id: institutionId },
+        data: {
+          ...(input.name !== undefined && { name: input.name }),
+          ...(input.email !== undefined && { email: input.email || null }),
+          ...(input.phone !== undefined && { phone: input.phone || null }),
+          ...(input.address !== undefined && { address: input.address || null }),
+          ...(input.cep !== undefined && { cep: input.cep || null }),
+          ...(input.cnpj !== undefined && { cnpj: input.cnpj || null }),
+          ...(input.city !== undefined && { city: input.city }),
+          ...(input.state !== undefined && { state: input.state }),
+        },
+      })
+
+      await recordAudit({
+        actorId: auth.user.id,
+        institutionId,
+        action: 'INSTITUTION_UPDATE',
+        entity: 'Institution',
+        entityId: institution.id,
+        metadata: input,
+        ip: request.ip,
+      })
+
+      const summary: InstitutionSummary = {
+        id: institution.id,
+        name: institution.name,
+        slug: institution.slug,
+        kind: institutionKindSchema.parse(institution.kind),
+        city: institution.city,
+        state: institution.state,
+        status: institution.status,
+        isDemo: institution.isDemo,
+        email: institution.email,
+        phone: institution.phone,
+        address: institution.address,
+        cep: institution.cep,
+        cnpj: institution.cnpj,
+        createdAt: institution.createdAt.toISOString(),
+        counts: {
+          members: await prisma.membership.count({ where: { institutionId, active: true } }),
+          students: await prisma.student.count({ where: { institutionId, status: 'ACTIVE' } }),
+          projects: await prisma.project.count({ where: { institutionId } }),
+        },
+      }
+
+      return reply.send(summary)
     },
   )
 

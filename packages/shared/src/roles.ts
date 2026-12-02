@@ -19,6 +19,14 @@ export const MEMBER_ROLES = [
 ] as const
 export type MemberRole = (typeof MEMBER_ROLES)[number]
 
+// Convenience constants for role comparisons
+export const SCHOOL_MANAGER = 'SCHOOL_MANAGER' as const
+export const COORDINATOR = 'COORDINATOR' as const
+export const TEACHER = 'TEACHER' as const
+export const MULTIDISCIPLINARY = 'MULTIDISCIPLINARY' as const
+export const FAMILY = 'FAMILY' as const
+export const STUDENT = 'STUDENT' as const
+
 export const ROLE_LABELS: Record<PlatformRole | MemberRole, string> = {
   SUPERADMIN: 'Superadministrador',
   USER: 'Usuário',

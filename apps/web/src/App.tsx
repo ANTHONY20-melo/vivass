@@ -26,6 +26,7 @@ const ReportsPage = React.lazy(() => import('./pages/Reports'))
 const PortalPage = React.lazy(() => import('./pages/Portal'))
 const RequestsPage = React.lazy(() => import('./pages/Requests'))
 const AuditPage = React.lazy(() => import('./pages/Audit'))
+const SettingsPage = React.lazy(() => import('./pages/Settings'))
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth()
@@ -94,6 +95,7 @@ export default function App() {
         <Route path="portal" element={<PageWrapper><PortalPage /></PageWrapper>} />
         <Route path="solicitacoes" element={<PageWrapper><RequestsPage /></PageWrapper>} />
         <Route path="auditoria" element={<PageWrapper><AuditPage /></PageWrapper>} />
+        <Route path="configuracoes" element={<PageWrapper><SettingsPage /></PageWrapper>} />
       </Route>
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

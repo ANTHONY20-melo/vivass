@@ -205,3 +205,39 @@ export const LIBRARY_CATEGORY_LABELS: Record<LibraryCategory, string> = {
   SUSTENTABILIDADE: 'Sustentabilidade',
   GERAL: 'Geral',
 }
+
+/* ------------------------------------------------------------------ *
+ * Suporte / Helpdesk
+ * ------------------------------------------------------------------ */
+
+export const SUPPORT_TICKET_CATEGORIES = ['TECNICO', 'PEDAGOGICO', 'LGPD', 'ACESSO', 'OUTRO'] as const
+export type SupportTicketCategory = (typeof SUPPORT_TICKET_CATEGORIES)[number]
+
+export const SUPPORT_TICKET_CATEGORY_LABELS: Record<SupportTicketCategory, string> = {
+  TECNICO: 'Técnico / Sistema',
+  PEDAGOGICO: 'Pedagógico / Currículo',
+  LGPD: 'LGPD / Privacidade',
+  ACESSO: 'Acesso / Login',
+  OUTRO: 'Outro',
+}
+
+export const SUPPORT_TICKET_PRIORITIES = ['BAIXA', 'NORMAL', 'ALTA', 'URGENTE'] as const
+export type SupportTicketPriority = (typeof SUPPORT_TICKET_PRIORITIES)[number]
+
+export const SUPPORT_TICKET_PRIORITY_LABELS: Record<SupportTicketPriority, string> = {
+  BAIXA: 'Baixa',
+  NORMAL: 'Normal',
+  ALTA: 'Alta',
+  URGENTE: 'Urgente',
+}
+
+export const SUPPORT_TICKET_STATUSES = ['ABERTO', 'EM_ANDAMENTO', 'AGUARDANDO_USUARIO', 'RESOLVIDO', 'FECHADO'] as const
+export type SupportTicketStatus = (typeof SUPPORT_TICKET_STATUSES)[number]
+
+export const SUPPORT_TICKET_STATUS_LABELS: Record<SupportTicketStatus, string> = {
+  ABERTO: 'Aberto',
+  EM_ANDAMENTO: 'Em andamento',
+  AGUARDANDO_USUARIO: 'Aguardando usuário',
+  RESOLVIDO: 'Resolvido',
+  FECHADO: 'Fechado',
+}

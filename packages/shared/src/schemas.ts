@@ -36,6 +36,17 @@ export const createInstitutionSchema = z.object({
   isDemo: z.boolean().optional().default(false),
 })
 
+export const updateInstitutionSchema = z.object({
+  name: z.string().trim().min(3, 'Informe o nome da instituição.').max(120).optional(),
+  email: z.string().trim().toLowerCase().email('Informe um e-mail válido.').optional().nullable().or(z.literal('')),
+  phone: z.string().trim().max(40).optional().nullable().or(z.literal('')),
+  address: z.string().trim().max(200).optional().nullable().or(z.literal('')),
+  cep: z.string().trim().max(9).optional().nullable().or(z.literal('')),
+  cnpj: z.string().trim().max(18).optional().nullable().or(z.literal('')),
+  city: z.string().trim().min(2, 'Informe a cidade.').max(80).optional(),
+  state: z.enum(UF_LIST).optional(),
+})
+
 export const createMemberSchema = z.object({
   name: z.string().trim().min(3, 'Informe o nome completo.').max(120),
   email: z.string().trim().toLowerCase().email('Informe um e-mail válido.'),
@@ -256,6 +267,7 @@ export const reportQuerySchema = z.object({
 
 export type LoginInput = z.infer<typeof loginSchema>
 export type CreateInstitutionInput = z.infer<typeof createInstitutionSchema>
+export type UpdateInstitutionInput = z.infer<typeof updateInstitutionSchema>
 export type CreateMemberInput = z.infer<typeof createMemberSchema>
 export type DashboardQuery = z.infer<typeof dashboardQuerySchema>
 export type CreateStudentInput = z.infer<typeof createStudentSchema>

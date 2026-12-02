@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useLayoutEffect, useState, type ReactNode } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import {
   BookOpen,
@@ -17,6 +17,7 @@ import {
   Menu,
   Megaphone,
   Scale,
+  Settings,
   ShieldCheck,
   Stethoscope,
   Target,
@@ -24,7 +25,7 @@ import {
   X,
 } from 'lucide-react'
 import type { Permission } from '@vivass/shared'
-import { AXIS_COLORS, AXIS_LABELS, ROLE_LABELS, VIVASS_AXES } from '@vivass/shared'
+import { AXIS_COLORS, AXIS_LABELS, ROLE_LABELS, VIVASS_AXES, SCHOOL_MANAGER, COORDINATOR } from '@vivass/shared'
 import { useAuth } from '../lib/auth'
 import { useInstitution } from '../lib/institution'
 import { usePermissionChecker } from '../lib/permissions'
@@ -58,6 +59,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
     (item) => item.institutionId === current?.id,
   )
   const isSuperadmin = user?.platformRole === 'SUPERADMIN'
+  const isAdminOrGestor = membership?.role === SCHOOL_MANAGER || membership?.role === COORDINATOR
 
   const navItems: NavItem[] = [{ to: '/app/painel', label: 'Painel', icon: LayoutDashboard }]
   if (isSuperadmin) {
@@ -69,6 +71,9 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   if (can('student:read')) {
     navItems.push({ to: '/app/estudantes', label: 'Estudantes', icon: Users })
     navItems.push({ to: '/app/turmas', label: 'Turmas', icon: LibraryBig })
+  }
+  if (can('institution:manage')) {
+    navItems.push({ to: '/app/configuracoes', label: 'Configurações', icon: Settings })
   }
 
   const roleLabel = isSuperadmin
@@ -406,6 +411,10 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             </ul>
           </>
         )}
+
+        <p className="px-2 pt-6 pb-2 text-[11px] font-semibold tracking-[0.16em] text-leaf-200/60">
+          CONTA
+        </p>
       </nav>
 
       <div className="border-t border-white/10 p-4">
@@ -438,6 +447,11 @@ export function AppShell() {
   const { current, institutions, setCurrentId } = useInstitution()
   const isSuperadmin = user?.platformRole === 'SUPERADMIN'
 
+  useLayoutEffect(() => {
+    document.documentElement.classList.remove('dark')
+    document.documentElement.style.colorScheme = 'light'
+  }, [])
+
   let headerRight: ReactNode = null
   if (isSuperadmin && institutions.length > 0) {
     headerRight = (
@@ -468,7 +482,7 @@ export function AppShell() {
   }
 
   return (
-    <div className="min-h-screen bg-sand-50 lg:grid lg:grid-cols-[18rem_1fr]">
+    <div className="app-platform min-h-screen bg-sand-50 lg:grid lg:grid-cols-[18rem_1fr]">
       <a
         href="#conteudo"
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-forest-900 focus:px-3 focus:py-2 focus:text-sm focus:text-white"

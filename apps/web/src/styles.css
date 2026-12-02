@@ -138,6 +138,17 @@
   }
 }
 
+.app-platform {
+  background-color: var(--color-sand-50);
+  color: var(--color-ink-900);
+}
+
+.app-platform .card {
+  border-color: var(--color-sand-200);
+  background-color: white;
+  box-shadow: 0 1px 2px rgb(21 33 28 / 0.05);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float,
   .animate-pulse-slow,

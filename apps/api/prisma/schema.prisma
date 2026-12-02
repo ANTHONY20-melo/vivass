@@ -20,23 +20,29 @@ model Institution {
   state     String
   status    String   @default("ACTIVE") // ACTIVE | SUSPENDED
   isDemo    Boolean  @default(false)
+  email     String?  @unique
+  phone     String?
+  address   String?
+  cep       String?
+  cnpj      String?  @unique
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  memberships   Membership[]
-  cycles        Cycle[]
-  classes       SchoolClass[]
-  students      Student[]
-  projects      Project[]
-  activities    Activity[]
-  auditLogs     AuditLog[]
-  consents      Consent[]
-  dataRequests  DataRequest[]
-  plans         ActionPlan[]
-  diagnostics   Diagnostic[]
-  answers       DiagnosticAnswer[]
-  announcements Announcement[]
-  libraryItems  LibraryItem[]
+  memberships      Membership[]
+  cycles           Cycle[]
+  classes          SchoolClass[]
+  students         Student[]
+  projects         Project[]
+  activities       Activity[]
+  auditLogs        AuditLog[]
+  consents         Consent[]
+  dataRequests     DataRequest[]
+  plans            ActionPlan[]
+  diagnostics      Diagnostic[]
+  answers          DiagnosticAnswer[]
+  announcements    Announcement[]
+  libraryItems     LibraryItem[]
+  supportTickets   SupportTicket[]
 
   @@index([state, city])
 }
@@ -50,11 +56,14 @@ model User {
   status       String    @default("ACTIVE") // ACTIVE | BLOCKED
   lastLoginAt  DateTime?
   createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
+  updatedAt    DateTime @updatedAt
 
-  memberships   Membership[]
-  refreshTokens RefreshToken[]
-  auditLogs     AuditLog[]
+  memberships       Membership[]
+  refreshTokens     RefreshToken[]
+  auditLogs         AuditLog[]
+  createdTickets    SupportTicket[]      @relation("CreatedTickets")
+  assignedTickets   SupportTicket[]      @relation("AssignedTickets")
+  ticketMessages    SupportTicketMessage[]
 }
 
 model Membership {
@@ -361,4 +370,43 @@ model LibraryItem {
 
   @@index([institutionId, category])
   @@index([institutionId, audience])
+}
+
+model SupportTicket {
+  id            String   @id @default(cuid())
+  institutionId String
+  title         String
+  description   String
+  category      String // TECNICO | PEDAGOGICO | LGPD | ACESSO | OUTRO
+  priority      String   @default("NORMAL") // BAIXA | NORMAL | ALTA | URGENTE
+  status        String   @default("ABERTO") // ABERTO | EM_ANDAMENTO | AGUARDANDO_USUARIO | RESOLVIDO | FECHADO
+  createdById   String
+  assignedToId  String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  resolvedAt    DateTime?
+  closedAt      DateTime?
+
+  institution    Institution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  createdBy      User       @relation("CreatedTickets", fields: [createdById], references: [id], onDelete: Cascade)
+  assignedTo     User?      @relation("AssignedTickets", fields: [assignedToId], references: [id], onDelete: SetNull)
+  messages       SupportTicketMessage[]
+
+  @@index([institutionId, status])
+  @@index([institutionId, createdById])
+  @@index([institutionId, assignedToId])
+}
+
+model SupportTicketMessage {
+  id          String   @id @default(cuid())
+  ticketId    String
+  authorId    String
+  content     String
+  isInternal  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  ticket   SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  author   User          @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([ticketId, createdAt])
 }

@@ -33,6 +33,7 @@ import {
   Modal,
   PageHeader,
 } from '../components/ui'
+import { SupportTicketsList } from '../components/SupportTickets'
 
 const PAGE_SIZE = 12
 
@@ -721,7 +722,8 @@ export function StudentsPage() {
             </button>
           </div>
         </div>
-      </Modal>
+</Modal>
+      <SupportTicketsList />
     </div>
   )
 }

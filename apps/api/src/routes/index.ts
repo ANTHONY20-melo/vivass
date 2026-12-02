@@ -16,6 +16,7 @@ import { portalRoutes } from './portal.js'
 import { requestRoutes } from './requests.js'
 import { auditRoutes } from './audit.js'
 import { reportRoutes } from './reports.js'
+import { supportRoutes } from './support.js'
 
 export async function registerRoutes(app: FastifyInstance): Promise<void> {
   await app.register(healthRoutes)
@@ -35,4 +36,5 @@ export async function registerRoutes(app: FastifyInstance): Promise<void> {
   await app.register(requestRoutes)
   await app.register(auditRoutes)
   await app.register(reportRoutes)
+  await app.register(supportRoutes)
 }

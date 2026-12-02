@@ -37,8 +37,8 @@ const TONES = {
 
 export type Tone = keyof typeof TONES
 
-export function Badge({ children, tone = 'neutral' }: { children: ReactNode; tone?: Tone }) {
-  return <span className={`chip ${TONES[tone]}`}>{children}</span>
+export function Badge({ children, tone = 'neutral', className = '' }: { children: ReactNode; tone?: Tone; className?: string }) {
+  return <span className={`chip ${TONES[tone]} ${className}`}>{children}</span>
 }
 
 export function StatCard({
@@ -264,6 +264,58 @@ export function LinkButton({
   )
 }
 
+// Label Component
+interface LabelProps extends React.LabelHTMLAttributes<HTMLLabelElement> {
+  required?: boolean
+}
+
+export function Label({ children, required, className = '', ...props }: LabelProps) {
+  return (
+    <label className={`mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300 ${className}`} {...props}>
+      {children}
+      {required && <span className="ml-1 text-red-500" aria-hidden="true">*</span>}
+    </label>
+  )
+}
+
+// Textarea Component
+interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
+  label?: string
+  error?: string
+}
+
+export function Textarea({ label, error, className = '', ...props }: TextareaProps) {
+  return (
+    <div>
+      {label && <Label htmlFor={props.id}>{label}</Label>}
+      <textarea
+        className={`w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/20 focus:outline-none ${error ? 'border-red-500' : ''} ${className}`}
+        {...props}
+      />
+      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+    </div>
+  )
+}
+
+// Input Component (simple wrapper for consistency)
+interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  label?: string
+  error?: string
+}
+
+export function Input({ label, error, className = '', ...props }: InputProps) {
+  return (
+    <div>
+      {label && <Label htmlFor={props.id}>{label}</Label>}
+      <input
+        className={`w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/20 focus:outline-none ${error ? 'border-red-500' : ''} ${className}`}
+        {...props}
+      />
+      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+    </div>
+  )
+}
+
 // Card Component
 interface CardProps {
   children: ReactNode
@@ -322,6 +374,25 @@ export function Container({ children, className = '', size = 'lg' }: ContainerPr
   return (
     <div className={`mx-auto px-4 sm:px-6 lg:px-8 ${sizes[size]} ${className}`}>
       {children}
+    </div>
+  )
+}
+
+// Select Component
+interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
+  label?: string
+  error?: string
+}
+
+export function Select({ label, error, className = '', ...props }: SelectProps) {
+  return (
+    <div>
+      {label && <Label htmlFor={props.id}>{label}</Label>}
+      <select
+        className={`w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/20 focus:outline-none ${error ? 'border-red-500' : ''} ${className}`}
+        {...props}
+      />
+      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
     </div>
   )
 }

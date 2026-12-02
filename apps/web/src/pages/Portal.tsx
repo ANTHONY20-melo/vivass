@@ -7,6 +7,7 @@ import { useInstitution } from '../lib/institution'
 import { usePermissionChecker } from '../lib/permissions'
 import { formatDate, formatDateTime } from '../lib/format'
 import { Badge, EmptyState, LoadingBlock, PageHeader } from '../components/ui'
+import { SupportTicketsList } from '../components/SupportTickets'
 
 export function PortalPage() {
   const { current, loading: institutionLoading } = useInstitution()
@@ -158,6 +159,7 @@ export function PortalPage() {
           </section>
         </div>
       )}
+      <SupportTicketsList />
     </div>
   )
 }

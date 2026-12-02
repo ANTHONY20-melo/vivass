@@ -1215,6 +1215,14 @@ export default function LandingPage() {
 
   useEffect(() => {
     setMounted(true)
+    const savedTheme = localStorage.getItem('theme')
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+    const theme = savedTheme === 'dark' || savedTheme === 'light'
+      ? savedTheme
+      : prefersDark ? 'dark' : 'light'
+    document.documentElement.classList.toggle('dark', theme === 'dark')
+    document.documentElement.style.colorScheme = theme
+    window.dispatchEvent(new Event('vivass-theme-change'))
     document.documentElement.style.scrollBehavior = 'smooth'
   }, [])
 

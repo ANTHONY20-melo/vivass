@@ -15,6 +15,9 @@ import type {
   StudentStatus,
   VivassAxis,
   BiopsychosocialDimension,
+  SupportTicketCategory,
+  SupportTicketPriority,
+  SupportTicketStatus,
 } from './vivass.js'
 
 export interface MembershipSummary {
@@ -22,6 +25,7 @@ export interface MembershipSummary {
   institutionName: string
   role: MemberRole
   permissions: Permission[]
+  createdAt?: string
 }
 
 export interface SessionUser {
@@ -41,6 +45,11 @@ export interface InstitutionSummary {
   state: string
   status: string
   isDemo: boolean
+  email: string | null
+  phone: string | null
+  address: string | null
+  cep: string | null
+  cnpj: string | null
   createdAt: string
   counts: {
     members: number
@@ -314,4 +323,42 @@ export interface PortalData {
     projectName: string | null
   }>
   library: LibraryItemSummary[]
+}
+
+/* ------------------------------------------------------------------ *
+ * Suporte / Helpdesk
+ * ------------------------------------------------------------------ */
+
+export interface SupportTicketSummary {
+  id: string
+  title: string
+  description: string
+  category: SupportTicketCategory
+  priority: SupportTicketPriority
+  status: SupportTicketStatus
+  createdById: string
+  createdByName: string
+  assignedToId: string | null
+  assignedToName: string | null
+  institutionId: string
+  createdAt: string
+  updatedAt: string
+  resolvedAt: string | null
+  closedAt: string | null
+  messageCount: number
+  lastMessageAt: string | null
+}
+
+export interface SupportTicketMessageSummary {
+  id: string
+  ticketId: string
+  authorId: string
+  authorName: string
+  content: string
+  isInternal: boolean
+  createdAt: string
+}
+
+export interface SupportTicketDetail extends SupportTicketSummary {
+  messages: SupportTicketMessageSummary[]
 }

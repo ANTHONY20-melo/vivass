@@ -94,16 +94,16 @@ export function DashboardPage() {
 
   return (
     <div>
-      <PageHeader
+<PageHeader
         title="Painel da instituição"
         description={`Indicadores de ${data.institution.name} nos últimos ${days} dias.`}
         actions={
           <label className="flex items-center gap-2 text-sm">
-            <span className="text-ink-600">Período</span>
+            <span className="text-slate-600">Período</span>
             <select
               value={days}
               onChange={(event) => setDays(Number(event.target.value))}
-              className="rounded-xl border border-sand-300 bg-white px-3 py-2 text-sm font-medium text-ink-900 focus:border-forest-600 focus:outline-none"
+              className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:border-emerald-600 focus:outline-none"
             >
               {PERIODS.map((period) => (
                 <option key={period.days} value={period.days}>
@@ -167,32 +167,32 @@ export function DashboardPage() {
 
       <section className="mt-6 grid gap-4 lg:grid-cols-2" aria-label="Gráficos">
         <div className="card p-5">
-          <div className="mb-4">
-            <h2 className="text-base font-semibold text-forest-950">Ações por eixo VIVASS</h2>
-            <p className="text-xs text-ink-600">Atividades no período, por eixo.</p>
+<div className="mb-4">
+            <h2 className="text-base font-semibold text-slate-900">Ações por eixo VIVASS</h2>
+            <p className="text-xs text-slate-600">Atividades no período, por eixo.</p>
           </div>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={data.byAxis} margin={{ top: 4, right: 8, bottom: 4, left: -20 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e7e3d6" vertical={false} />
+<BarChart data={data.byAxis} margin={{ top: 4, right: 8, bottom: 4, left: -20 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
                 <XAxis
                   dataKey="axis"
                   tickFormatter={(axis) =>
                     AXIS_LABELS[axis as keyof typeof AXIS_LABELS] ?? String(axis)
                   }
-                  tick={{ fontSize: 11, fill: '#4e6259' }}
+                  tick={{ fontSize: 11, fill: '#475569' }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
                   allowDecimals={false}
-                  tick={{ fontSize: 11, fill: '#7d8f86' }}
+                  tick={{ fontSize: 11, fill: '#94a3b8' }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <Tooltip
                   formatter={(value) => [formatNumber(Number(value)), 'Atividades']}
-                  contentStyle={{ borderRadius: 12, borderColor: '#e7e3d6', fontSize: 12 }}
+                  contentStyle={{ borderRadius: 12, borderColor: '#e2e8f0', fontSize: 12 }}
                 />
                 <Bar dataKey="total" radius={[8, 8, 0, 0]}>
                   {data.byAxis.map((entry) => (
@@ -205,42 +205,42 @@ export function DashboardPage() {
         </div>
 
         <div className="card p-5">
-          <div className="mb-4">
-            <h2 className="text-base font-semibold text-forest-950">Evolução mensal</h2>
-            <p className="text-xs text-ink-600">Atividades e realizações nos últimos 6 meses.</p>
+<div className="mb-4">
+            <h2 className="text-base font-semibold text-slate-900">Evolução mensal</h2>
+            <p className="text-xs text-slate-600">Atividades e realizações nos últimos 6 meses.</p>
           </div>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={data.monthly} margin={{ top: 4, right: 8, bottom: 4, left: -20 }}>
+<AreaChart data={data.monthly} margin={{ top: 4, right: 8, bottom: 4, left: -20 }}>
                 <defs>
                   <linearGradient id="fillTotal" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#3fae7f" stopOpacity={0.35} />
-                    <stop offset="100%" stopColor="#3fae7f" stopOpacity={0.02} />
+                    <stop offset="0%" stopColor="#34d399" stopOpacity={0.35} />
+                    <stop offset="100%" stopColor="#34d399" stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e7e3d6" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
                 <XAxis
                   dataKey="label"
-                  tick={{ fontSize: 11, fill: '#4e6259' }}
+                  tick={{ fontSize: 11, fill: '#475569' }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
                   allowDecimals={false}
-                  tick={{ fontSize: 11, fill: '#7d8f86' }}
+                  tick={{ fontSize: 11, fill: '#94a3b8' }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <Tooltip
                   formatter={(value) => [formatNumber(Number(value)), 'Atividades']}
-                  contentStyle={{ borderRadius: 12, borderColor: '#e7e3d6', fontSize: 12 }}
+                  contentStyle={{ borderRadius: 12, borderColor: '#e2e8f0', fontSize: 12 }}
                 />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
                 <Area
                   type="monotone"
                   dataKey="total"
                   name="Planejadas"
-                  stroke="#1f7a5b"
+                  stroke="#059669"
                   fill="url(#fillTotal)"
                   strokeWidth={2}
                 />
@@ -248,7 +248,7 @@ export function DashboardPage() {
                   type="monotone"
                   dataKey="completed"
                   name="Realizadas"
-                  stroke="#8fdbb4"
+                  stroke="#6ee7b7"
                   fill="transparent"
                   strokeWidth={2}
                   strokeDasharray="4 4"
@@ -261,18 +261,18 @@ export function DashboardPage() {
 
       <section className="mt-6 grid gap-4 lg:grid-cols-2" aria-label="Projetos e atividades">
         <div className="card p-5">
-          <div className="mb-4 flex items-center justify-between">
+<div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-base font-semibold text-forest-950">Projetos e execução</h2>
-              <p className="text-xs text-ink-600">
+              <h2 className="text-base font-semibold text-slate-900">Projetos e execução</h2>
+              <p className="text-xs text-slate-600">
                 Percentual de atividades realizadas por projeto no período.
               </p>
             </div>
-            <FolderKanban className="h-5 w-5 text-forest-600" aria-hidden="true" />
+            <FolderKanban className="h-5 w-5 text-emerald-600" aria-hidden="true" />
           </div>
 
-          {data.projects.length === 0 ? (
-            <p className="py-8 text-center text-sm text-ink-600">
+{data.projects.length === 0 ? (
+            <p className="py-8 text-center text-sm text-slate-600">
               Nenhum projeto cadastrado para esta instituição.
             </p>
           ) : (
@@ -280,21 +280,21 @@ export function DashboardPage() {
               {data.projects.slice(0, 5).map((project) => (
                 <li key={project.id}>
                   <div className="flex items-baseline justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-ink-900">
+<div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-slate-900">
                         {project.name}
                       </p>
-                      <p className="text-xs text-ink-400">
+                      <p className="text-xs text-slate-400">
                         {AXIS_LABELS[project.axis]} · {PROJECT_STATUS_LABELS[project.status]} ·{' '}
                         {project.activities} atividade(s)
                       </p>
                     </div>
-                    <span className="text-sm font-semibold text-forest-800">
+                    <span className="text-sm font-semibold text-emerald-700">
                       {project.completion}%
                     </span>
                   </div>
-                  <div
-                    className="mt-2 h-2 overflow-hidden rounded-full bg-sand-100"
+<div
+                    className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100"
                     role="progressbar"
                     aria-valuenow={project.completion}
                     aria-valuemin={0}
@@ -316,20 +316,20 @@ export function DashboardPage() {
         </div>
 
         <div className="card p-5">
-          <div className="mb-4 flex items-center justify-between">
+<div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-base font-semibold text-forest-950">Atividades recentes</h2>
-              <p className="text-xs text-ink-600">Últimos registros do período selecionado.</p>
+              <h2 className="text-base font-semibold text-slate-900">Atividades recentes</h2>
+              <p className="text-xs text-slate-600">Últimos registros do período selecionado.</p>
             </div>
-            <Activity className="h-5 w-5 text-forest-600" aria-hidden="true" />
+            <Activity className="h-5 w-5 text-emerald-600" aria-hidden="true" />
           </div>
 
-          {data.recentActivities.length === 0 ? (
-            <p className="py-8 text-center text-sm text-ink-600">
+{data.recentActivities.length === 0 ? (
+            <p className="py-8 text-center text-sm text-slate-600">
               Nenhuma atividade registrada neste período.
             </p>
           ) : (
-            <ul className="divide-y divide-sand-200">
+            <ul className="divide-y divide-slate-200">
               {data.recentActivities.map((activity) => (
                 <li key={activity.id} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
                   <span
@@ -337,9 +337,9 @@ export function DashboardPage() {
                     style={{ backgroundColor: AXIS_COLORS[activity.axis] }}
                     aria-hidden="true"
                   />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-ink-900">{activity.title}</p>
-                    <p className="text-xs text-ink-400">
+<div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium text-slate-900">{activity.title}</p>
+                    <p className="text-xs text-slate-400">
                       {AXIS_LABELS[activity.axis]} · {formatDate(activity.scheduledAt)} ·{' '}
                       {formatNumber(activity.participants)} participante(s)
                     </p>
